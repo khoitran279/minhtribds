@@ -169,7 +169,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   }
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff!important;color:#111;font-size:12.5px;line-height:1.45}
-  .sitebar,.add,.del,.btns,.cta .note,#contactFields,#consentBox,.toast,.err,#prefillNote,.cta-lead,.fab,#footContact{display:none!important}
+  .sitebar,.add,.del,.btns,.cta .note,#contactFields,#consentBox,.toast,.err,#prefillNote,.cta-lead,.fab,#footContact,.no-print{display:none!important}
   .wrap{padding:0;max-width:none}
   .sheet{border:0;border-radius:0;overflow:visible}
   .head{background:#fff;color:#111;padding:0 0 10px;border-bottom:2px solid #111}
@@ -311,7 +311,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
         </select>
       </div>
     </div>
-    <label class="consent" id="consentBox"><input type="checkbox" id="consent"><span>Tôi đồng ý cung cấp họ tên, số điện thoại và thông tin trong phiếu này cho <b id="consentBrand">Minh Trí Group</b> để được liên hệ tư vấn. Thông tin chỉ dùng cho mục đích tư vấn, không chia sẻ cho bên thứ ba.</span></label>
+    <label class="consent" id="consentBox"><input type="checkbox" id="consent"><span>Tôi đồng ý cung cấp họ tên, số điện thoại và thông tin trong phiếu này cho <b id="consentBrand">Minh Trí Group</b> để được liên hệ tư vấn. Thông tin chỉ dùng cho mục đích tư vấn, không chia sẻ cho bên thứ ba. Xem <a href="bao-mat.html" target="_blank" rel="noopener" style="color:inherit">chính sách bảo mật</a>.</span></label>
     <div class="err" id="err">Vui lòng nhập họ tên và số điện thoại để chuyên viên liên hệ lại.</div>
     <div class="btns">
       <a class="btn gold" id="sendZalo" href="#" target="_blank" rel="noopener">Gửi phiếu qua Zalo</a>
@@ -324,6 +324,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   <footer class="foot">
     Kết quả là ước tính dựa trên số liệu anh/chị nhập, chỉ để tham khảo, không phải cam kết lợi nhuận hay tư vấn đầu tư. Thuế, phí và lãi suất thực tế tùy từng trường hợp.
     <div style="margin-top:6px" id="footContact"></div>
+    <div style="margin-top:6px" class="no-print"><a href="bao-mat.html" style="color:inherit">Chính sách bảo mật</a></div>
   </footer>
 </div>
 </div>
