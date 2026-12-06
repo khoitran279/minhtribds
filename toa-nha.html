@@ -10,142 +10,15 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Chi tiết tòa nhà | Minh Trí Group">
 <meta property="og:description" content="Thông số, doanh thu thuê và lợi suất của tòa nhà dòng tiền.">
-<meta property="og:url" content="https://khoitran279.github.io/minhtribds/toa-nha.html">
-<meta property="og:image" content="https://khoitran279.github.io/minhtribds/assets/img/og/bang-hang-v4.jpg">
+<meta property="og:url" content="https://batdongsandongtien.github.io/toa-nha.html">
+<meta property="og:image" content="https://batdongsandongtien.github.io/assets/img/og/bang-hang-v4.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205e">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://batdongsandongtien.github.io/toa-nha.html">
+<meta http-equiv="refresh" content="0; url=https://batdongsandongtien.github.io/toa-nha.html">
+<script>location.replace("https://batdongsandongtien.github.io"+location.pathname.replace(/^\/minhtribds/,"")+location.search+location.hash)</script>
 </head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="./" data-brand>Minh Trí Group</a>
-  <nav class="nav"><a href="./">Giới thiệu</a><a href="bang-hang.html" aria-current="page">Bảng hàng</a><a href="ban-do.html">Bản đồ</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="#lien-he">Liên hệ</a></nav>
-  <a class="call" data-tel href="#">☎ <span data-so></span></a>
-</div></header>
-
-<main class="wrap" id="main"><div class="state">Đang tải…</div></main>
-
-<footer class="foot" id="lien-he"><div class="wrap">
-  <div><b data-brand>Minh Trí Group</b><div data-slogan></div><div style="margin-top:10px">Founder <span data-lien-he></span></div><div><a data-zalo href="#">Nhắn Zalo</a> · <a data-tel href="#">Gọi ngay</a></div><div style="margin-top:10px"><a href="so-quan-ly.html">Sổ quản lý tòa nhà miễn phí cho chủ tòa →</a></div></div>
-  <div><small>Thông tin do chủ nhà cung cấp; doanh thu và lợi suất là số hiện tại để tham khảo, không phải cam kết lợi nhuận. Anh chị nên kiểm tra hồ sơ pháp lý, hợp đồng thuê và dòng tiền thực tế trước khi đặt cọc.</small><small>© <span data-nam></span> <span data-brand>Minh Trí Group</span></small></div>
-</div></footer>
-<div class="fab"><a class="t" data-tel href="#">Gọi</a><a class="z" data-zalo href="#">Zalo</a></div>
-
-<script src="assets/config.js"></script>
-<script src="assets/app.js?v=20261205c"></script>
-<script>
-(async () => {
-  const { timSP, taiBangHang, fmt, pct, esc, viTri, nhanTrangThai, linkTinh, giaoDienChung, khungAnh } = BDS;
-  const main = document.getElementById("main");
-  const q = new URLSearchParams(location.search), ma = q.get("ma");
-  let ds = [], demo = false;
-  try { ({ ds, demo } = await taiBangHang()); } catch (e) { main.innerHTML = '<div class="state">Chưa tải được thông tin. Vui lòng thử lại sau.</div>'; return; }
-  const s = timSP(ds, ma);
-  // Link cũ (mã ZL-SPxxx): đổi địa chỉ trang sang mã mới
-  if (s && s.ma !== ma) { q.set("ma", s.ma); history.replaceState(null, "", "?" + q.toString()); }
-  const back = "bang-hang.html" + (demo ? "?demo" : "");
-  if (!s) { main.innerHTML = `<div class="state">Không tìm thấy tòa này, có thể đã bán hoặc ngừng chào. <a href="${back}">Xem bảng hàng</a></div>`; return; }
-
-  document.title = `${s.loai || "Tòa nhà"} ${viTri(s)} | ${CAU_HINH.thuongHieu}`;
-  const anh = s.boAnh || [], n = anh.length, alt = s.loai + " " + viTri(s);
-  const nav = n > 1 ? `<button class="g-nav prev" type="button" data-g="-1" aria-label="Ảnh trước">‹</button><button class="g-nav next" type="button" data-g="1" aria-label="Ảnh sau">›</button><span class="g-count num" id="gCount">1 / ${n}</span>` : "";
-  const thumbs = n > 1 ? `<div class="thumbs" id="thumbs">${anh.map((a, i) => `<button type="button" data-i="${i}" aria-label="Ảnh ${i + 1}"${i ? "" : ' aria-current="true"'}><img src="${esc(a.nho)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>`).join("")}</div>` : "";
-  const rows = [
-    ["Loại hình", s.loai], ["Hình thức", s.hinhThuc], ["Khu vực", s.khuVuc], ["Phường", s.phuong],
-    ["Diện tích đất", isFinite(s.dtDatSo) ? fmt(s.dtDatSo, 1) + " m²" : ""], ["DT sử dụng", s.dtSuDung ? s.dtSuDung + " m²" : ""],
-    ["DT xây dựng", s.dtXayDung ? s.dtXayDung + " m²" : ""], ["Mặt tiền", s.matTien ? s.matTien + " m" : ""],
-    ["Số tầng", s.tang], ["Số phòng", s.phong], ["Đường / ngõ", s.ngo], ["Hiện trạng", s.hienTrang],
-    ["Pháp lý", s.phapLy], ["Đơn giá", isFinite(s.donGiaSo) ? fmt(s.donGiaSo) + " tr/m²" : ""], ["Cập nhật", s.capNhat]
-  ].filter(r => r[1]);
-  const flows = [];
-  if (isFinite(s.doanhThuSo)) flows.push(["Tự vận hành", s.doanhThuSo, s.loiSuatSo, "Doanh thu thuê hiện tại, chưa trừ chi phí vận hành"]);
-  if (isFinite(s.khoanSo)) flows.push(["Cho thuê khoán", s.khoanSo, s.loiSuatKhoan, "Giao cả tòa cho đơn vị vận hành, nhận tiền cố định"]);
-  const msg = encodeURIComponent(`Chào ${CAU_HINH.chuyenVien}, tôi quan tâm tòa ${s.ma} (${viTri(s)}).`);
-
-  main.innerHTML = `
-    <div class="crumb"><a href="${back}">Bảng hàng</a> / ${s.khuVuc ? esc(s.khuVuc) + " / " : ""}${esc(s.ma)}</div>
-    ${demo ? '<div class="demo-note"><b>Dữ liệu minh họa</b> – không phải sản phẩm thật.</div>' : ""}
-    <div class="d-head">
-      <div><div class="d-photo" id="gStage"><div class="noimg">${esc(s.loai || "Tòa nhà")}</div><div id="gImg">${n ? khungAnh(anh[0].lon, alt) : ""}</div><span class="badge">${esc(nhanTrangThai(s))}</span>${nav}</div>${thumbs}</div>
-      <div>
-        <div class="meta">${esc(s.ma)} · ${esc(s.loai)}</div>
-        <h1 class="d-title">${esc(viTri(s) || s.ma)}</h1>
-        <div class="meta">${[s.phong && s.phong + " phòng", isFinite(s.dtDatSo) && fmt(s.dtDatSo, 1) + " m² đất", s.tang && s.tang + " tầng"].filter(Boolean).join(" · ")}</div>
-        <div class="d-price num">${isFinite(s.giaSo) ? fmt(s.giaSo, 1) + " tỷ" : "Giá: liên hệ"}</div>
-        ${isFinite(s.loiSuatSo) ? `<div class="yield num">Lợi suất gộp ${pct(s.loiSuatSo)}/năm</div>` : ""}
-        <div class="btns full" style="margin-top:18px">
-          <a class="btn primary" data-zalo href="#">Nhắn Zalo nhận hồ sơ</a>
-          <a class="btn" href="${esc(linkTinh(s))}">Tự tính dòng tiền tòa này</a>
-        </div>
-        ${s.coViTri ? `<p class="note"><a href="ban-do.html?ma=${encodeURIComponent(s.ma)}">Xem khu vực trên bản đồ →</a></p>` : ""}
-        <p class="note">Địa chỉ cụ thể, sổ và hợp đồng thuê gửi khi anh chị liên hệ. Lời nhắn gợi ý: “${esc(decodeURIComponent(msg))}”</p>
-      </div>
-    </div>
-    ${flows.length ? `<h2 class="sec">Dòng tiền<span class="dot">.</span></h2><div class="flows">${flows.map(([k, v, y, n]) => `<div class="flow"><div class="k">${k}</div><b class="num">${fmt(v, 1)} tr/tháng</b><div class="yield num">${pct(y)}/năm</div><div class="note">${n}</div></div>`).join("")}</div>
-      <p class="note">Lợi suất gộp = doanh thu 12 tháng / giá bán. Muốn xem lợi suất ròng sau chi phí, thuế và khoản vay, dùng nút “Tự tính dòng tiền tòa này”.</p>` : ""}
-    <h2 class="sec">Thông số<span class="dot">.</span></h2>
-    <div class="kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
-    ${s.moTa ? `<h2 class="sec">Tổng quan<span class="dot">.</span></h2><div class="prose">${esc(s.moTa)}</div>` : ""}
-  `;
-  giaoDienChung();
-  if (n) boAnh(anh, alt);
-})();
-
-// Bộ ảnh: bấm mũi tên / ảnh nhỏ / vuốt để đổi ảnh, bấm ảnh lớn để xem toàn màn hình
-function boAnh(anh, alt) {
-  const { khungAnh, esc } = BDS, n = anh.length;
-  const stage = document.getElementById("gStage"), img = document.getElementById("gImg");
-  const count = document.getElementById("gCount"), thumbs = document.getElementById("thumbs");
-  let i = 0, lb = null;
-  function hien(k) {
-    i = (k + n) % n;
-    img.innerHTML = khungAnh(anh[i].lon, alt);
-    if (count) count.textContent = (i + 1) + " / " + n;
-    if (thumbs) thumbs.querySelectorAll("button").forEach(b => {
-      const on = +b.dataset.i === i; b.setAttribute("aria-current", on ? "true" : "false");
-      if (on) b.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-    });
-    if (lb) { lb.querySelector("img").src = anh[i].lon; lb.querySelector(".g-count").textContent = (i + 1) + " / " + n; }
-    // tải trước ảnh kế tiếp cho mượt
-    if (n > 1) { const p = new Image(); p.referrerPolicy = "no-referrer"; p.src = anh[(i + 1) % n].lon; }
-  }
-  stage.addEventListener("click", e => {
-    const g = e.target.closest("[data-g]");
-    if (g) return hien(i + +g.dataset.g);
-    if (e.target.classList.contains("ph-img")) moLon();
-  });
-  if (thumbs) thumbs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) hien(+b.dataset.i); });
-  // vuốt trên điện thoại
-  let x0 = null;
-  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener("touchend", e => { if (x0 === null || n < 2) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) hien(i + (d < 0 ? 1 : -1)); x0 = null; });
-  function moLon() {
-    if (!lb) {
-      lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Xem ảnh");
-      lb.innerHTML = `<img alt="${esc(alt)}" referrerpolicy="no-referrer"><button class="lb-close" type="button" aria-label="Đóng">×</button>${n > 1 ? '<button class="g-nav prev" type="button" data-g="-1" aria-label="Ảnh trước">‹</button><button class="g-nav next" type="button" data-g="1" aria-label="Ảnh sau">›</button>' : ""}<span class="g-count num"></span>`;
-      lb.addEventListener("click", e => {
-        const g = e.target.closest("[data-g]");
-        if (g) return hien(i + +g.dataset.g);
-        if (e.target === lb || e.target.classList.contains("lb-close")) dong();
-      });
-      let lx = null;
-      lb.addEventListener("touchstart", e => { lx = e.touches[0].clientX; }, { passive: true });
-      lb.addEventListener("touchend", e => { if (lx === null || n < 2) return; const d = e.changedTouches[0].clientX - lx; if (Math.abs(d) > 40) hien(i + (d < 0 ? 1 : -1)); lx = null; });
-      document.body.appendChild(lb);
-    }
-    lb.classList.add("open"); document.body.style.overflow = "hidden"; hien(i);
-  }
-  function dong() { lb.classList.remove("open"); document.body.style.overflow = ""; }
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && lb && lb.classList.contains("open")) return dong();
-    if (n < 2 || /input|select|textarea/i.test(document.activeElement.tagName)) return;
-    if (e.key === "ArrowRight") hien(i + 1); else if (e.key === "ArrowLeft") hien(i - 1);
-  });
-}
-</script>
-</body>
+<body style="font-family:system-ui,sans-serif;padding:24px">Website đã chuyển sang <a href="https://batdongsandongtien.github.io/toa-nha.html">batdongsandongtien.github.io/toa-nha.html</a></body>
 </html>
